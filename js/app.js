@@ -89,7 +89,7 @@ const hl=(a,b,sm,tag="h2")=>`<${tag} class="hl${sm?" sm":""}"><strong>${t(a)}</s
 /* ---------- menu ---------- */
 const MENU=[
  {k:"shop",route:"shop",items:[["mAll","mAllD","shop"],["mCoffee","mCoffeeD","shop--coffee"],["mDrip","mDripD","shop--drip"],["mCocoa","mCocoaD","shop--cocoa"],["mHow","mHowD","contact--help"],["mWholesale","mWholesaleD","outlets--wholesale"]]},
- {k:"plantation",route:"plantation",items:[["mStory","mStoryD","plantation--story"],["mGrow","mGrowD","plantation--grow"],["mHarvest","mHarvestD","plantation--harvest"],["mNetwork","mNetworkD","outlets--network"]]},
+ {k:"plantation",route:"plantation",pages:["plantation","history"],items:[["mHistory","mHistoryD","history"],["mStory","mStoryD","plantation--story"],["mGrow","mGrowD","plantation--grow"],["mHarvest","mHarvestD","plantation--harvest"],["mNetwork","mNetworkD","outlets--network"]]},
  {k:"roastery",route:"roastery",items:[["mSteps","mStepsD","roastery--steps"],["mQuality","q2t","roastery--quality"],["mRoast","mRoastD","roastery--roast"],["mTaste","mTasteD","roastery--taste"],["mBeans","mBeansD","roastery--beans"]]},
  {k:"outlets",route:"outlets",items:[["mShops","mShopsD","outlets--shops"],["mCafe","mCafeD","outlets--cafe"],["mWholesale","mWholesaleD","outlets--wholesale"],["mNetwork","mNetworkD","outlets--network"]]},
  {k:"exhibitions",route:"exhibitions",items:[["mUpcoming","mUpcomingD","exhibitions--upcoming"],["mJingjai","mJingjaiD","exhibitions--jingjai"],["mPopup","mPopupD","exhibitions--popup"],["mTasting","mTastingD","exhibitions--tasting"]]},
@@ -109,7 +109,7 @@ function renderNav(){
     ${MENU.map(m=>`<div class="mp-group"><h3>${t(m.k)}</h3>${m.items.map(([a,b,h])=>`<a href="#${h}"><b>${t(a)}</b><small>${t(b)}</small></a>`).join("")}</div>`).join("")}`;
   const li=(h,k)=>`<li><a href="#${h}">${t(k)}</a></li>`;
   $("#foot-shop").innerHTML=li("shop","mAll")+li("shop--coffee","mCoffee")+li("shop--cocoa","mCocoa")+li("outlets--wholesale","mWholesale")+li("contact--help","mHow");
-  $("#foot-co").innerHTML=li("plantation","plantation")+li("roastery","roastery")+li("outlets","outlets")+li("exhibitions","exhibitions")+li("community","community")+li("camp","camp")+li("cocoa","mCocoaP");
+  $("#foot-co").innerHTML=li("history","hiKick")+li("plantation","plantation")+li("roastery","roastery")+li("outlets","outlets")+li("exhibitions","exhibitions")+li("community","community")+li("camp","camp")+li("cocoa","mCocoaP");
   $("#foot-contact").innerHTML=`<li><a href="${telHref(CONFIG.MOBILE)}">${esc(CONFIG.MOBILE)}</a></li><li><a href="mailto:${esc(CONFIG.EMAIL)}">${esc(CONFIG.EMAIL)}</a></li>`
     +(CONFIG.LINE_OA?`<li>LINE · ${esc(CONFIG.LINE_OA)}</li>`:"")+`<li><a href="${esc(CONFIG.FACEBOOK)}" target="_blank" rel="noopener">Facebook</a></li>`;
   $("#foot-domains").textContent=CONFIG.DOMAINS.join(" · ");
@@ -377,6 +377,12 @@ home(){
     <div class="ft">${eb("whoKick")}${hl("whoA","whoB")}<p class="lead">${t("storyP1")}</p><p>${t("storyP2")}</p>
       <a class="btn" href="#plantation--story">${t("readStory")}</a></div>
   </div></section>
+  <section class="sec hist-home" id="s-history"><div class="wrap feat rev">
+    <figure class="fpic hist-pic"><a href="#history">${img("hist1",t("hiCap1"))}</a><figcaption>${t("hiCap1")}</figcaption></figure>
+    <div class="ft">${eb("hiKick")}${hl("hiA","hiB")}<p class="lead">${t("hiHomeP")}</p>
+      <div class="hist-years"><span><b>${t("yRoyal")}</b>${t("f4l")}</span><span><b>${t("yCo")}</b>Akha Coffee Co., Ltd.</span></div>
+      <a class="btn" href="#history">${t("hiMore")}</a></div>
+  </div></section>
   <section class="sec dark"><div class="wrap">
     <div class="head-row"><div>${eb("procKick")}${hl("pcA","pcB")}</div><a class="btn ghost" href="#roastery">${t("roastery")}</a></div>
     ${procList()}
@@ -473,11 +479,12 @@ product(id){
 plantation(){
   const fam=tr(FAMILY_STORY);
   return `${phead("sunrise","plKick","plHeadA","plHeadB","plHeroP","sun")}
-  ${subnav([["mStory","plantation--story"],["mGrow","plantation--grow"],["mHarvest","plantation--harvest"],["mNetwork","outlets--network"]])}
+  ${subnav([["mHistory","history"],["mStory","plantation--story"],["mGrow","plantation--grow"],["mHarvest","plantation--harvest"],["mNetwork","outlets--network"]])}
   <section class="sec" id="s-story"><div class="wrap story2">
     <div class="ft">${eb("stKick")}${hl("stA","stB")}<p class="lead">${t("storyP1")}</p><p>${t("storyP2")}</p></div>
     <aside class="tlcard">${eb("tlKick")}
-      <ol class="tl">${fam?`<li><b>${t("tlFamily")}</b>${esc(fam)}</li>`:""}<li><b>${t("sealYear")}</b>${t("tl0")}</li><li><b>${t("tlNow")}</b>${t("tl2")}</li></ol></aside>
+      <ol class="tl">${fam?`<li><b>${t("tlFamily")}</b>${esc(fam)}</li>`:""}<li><b>${t("yRoyal")}</b>${t("tl1")}</li><li><b>${t("yCo")}</b>${t("tl0")}</li><li><b>${t("tlNow")}</b>${t("tl2")}</li></ol>
+      <a class="btn out" href="#history">${t("hiMore")}</a></aside>
   </div></section>
   <section class="sec band" id="s-grow"><div class="wrap">
     <div class="head-c">${eb("orgKick")}${hl("orgA","orgB")}<p>${t("orgP")}</p></div>
@@ -496,6 +503,21 @@ plantation(){
       <div class="ft">${eb("plFeatKick")}${hl("plA","plB")}<p>${t("plP3")}</p><p>${t("fairP")}</p><p class="gfarm">${t("greenFarm")}</p>
       <a class="btn out" href="#outlets--network">${t("seeNetwork")}</a></div></div>
   </div></section>`;
+},
+history(){
+  return `<section class="plain-head hist-head"><div class="wrap">${eb("hiKick")}${hl("hiA","hiB",0,"h1")}<p class="lead">${t("hiLead")}</p></div></section>
+  <section class="sec"><div class="wrap feat">
+    <figure class="fpic hist-pic">${img("hist1",t("hiCap1"))}<figcaption>${t("hiCap1")}</figcaption></figure>
+    <div class="ft"><p class="lead">${t("hiP1")}</p><p>${t("hiP2")}</p><p>${t("hiP3")}</p></div>
+  </div></section>
+  <section class="sec band-sand"><div class="wrap hist-row">
+    <figure class="fpic hist-pic">${img("hist2",t("hiCap2"))}<figcaption>${t("hiCap2")}</figcaption></figure>
+    <figure class="fpic hist-pic">${img("hist3",t("hiCap3"))}<figcaption>${t("hiCap3")}</figcaption></figure>
+    <aside class="tlcard">${eb("tlKick")}
+      <ol class="tl"><li><b>${t("yRoyal")}</b>${t("tl1")}</li><li><b>${t("yCo")}</b>${t("tl0")}</li><li><b>${t("tlNow")}</b>${t("tl2")}</li></ol></aside>
+  </div></section>
+  <section class="sec"><div class="wrap head-c">${eb("whoKick")}${hl("whoA","whoB")}<p>${t("storyP2")}</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#shop">${t("shopNow")}</a><a class="btn out" href="#plantation">${t("plantation")}</a></div></div></section>`;
 },
 roastery(){
   return `${phead("heroPoster","rhKick","rhA","rhB","rhP")}
@@ -891,7 +913,7 @@ function render(scroll){
   if(page==="camp")updateEstimate();
   const pk=page==="product"||page==="checkout"||page==="order"?"shop":page,grp=MENU.find(m=>(m.pages||[m.route]).includes(pk)),navKey=grp?grp.route:pk;
   document.querySelectorAll("[data-route]").forEach(a=>a.dataset.route===navKey?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  const ttl={shop:"shop",plantation:"plantation",roastery:"roastery",outlets:"outlets",exhibitions:"exhibitions",community:"community",camp:"camp",cocoa:"mCocoaP",contact:"contact",checkout:"checkout",order:"stepPay"};
+  const ttl={shop:"shop",plantation:"plantation",history:"hiKick",roastery:"roastery",outlets:"outlets",exhibitions:"exhibitions",community:"community",camp:"camp",cocoa:"mCocoaP",contact:"contact",checkout:"checkout",order:"stepPay"};
   document.title=page==="product"&&prod(arg)?`${tr(prod(arg).name)} · Akha Arabica Coffee`:page==="home"?"Akha Arabica Coffee":`${t(ttl[page])} · Akha Arabica Coffee`;
   const el=sec&&document.getElementById("s-"+sec);
   if(scroll){if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}));else if(h!==current||!sec)window.scrollTo(0,0)}

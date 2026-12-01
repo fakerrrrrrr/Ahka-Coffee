@@ -107,6 +107,9 @@ const IMAGES = {
   bagsRow: "images/bags-row.jpg",      // kraft bags with red Premium Extra labels
   franchise: "images/franchise-cafe.jpg", // Akha Arabica Coffee franchise café in a mall
   cherryBean: "images/cherry-to-bean.jpg", // red cherries → dried cherries → green beans
+  hist1: "images/history-royal-visit-1.jpg", // 1969 Royal visit to the Akha hill tribe (from Peter)
+  hist2: "images/history-royal-visit-2.jpg",
+  hist3: "images/history-royal-visit-3.jpg",
   cupTable: "images/cupping-table.jpg", // cupping bowls + Akha cups (bean quality)
   cupReport: "images/cupping-report.jpg", // Tastify cupping report, 83.0 points
   greenBeans: "images/green-beans.jpg",// green beans in hand at the roaster

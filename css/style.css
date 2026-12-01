@@ -1350,3 +1350,23 @@ html:is([lang="th"],[lang="zh-Hans"]) .vdl dt{letter-spacing:.03em;font-size:13.
 }
 @media (max-width:420px){.cq-bars li{grid-template-columns:minmax(0,132px) 1fr 38px}}
 .cq-r>p{margin-top:16px}
+
+/* ---------- history (1969 Royal visit) ---------- */
+.hist-pic{margin:0}
+.hist-pic .slot{aspect-ratio:4/3;border-radius:14px}
+.hist-pic .slot img{filter:grayscale(1) contrast(1.05)}
+.hist-pic figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.45}
+.hist-pic a{display:block}
+.hist-years{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 18px}
+.hist-years span{display:grid;gap:2px;padding:12px 18px;border-radius:12px;background:var(--sand);font-size:14px;color:var(--soft)}
+.hist-years b{font:400 34px/1 var(--display);color:var(--navy)}
+.hist-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(18px,2.5vw,32px);align-items:start}
+.hist-row>*{min-width:0}
+.hist-head .lead{max-width:60ch}
+@media (max-width:1024px){.hist-row{grid-template-columns:1fr 1fr}.hist-row .tlcard{grid-column:1/-1}}
+@media (max-width:600px){.hist-row{grid-template-columns:1fr}}
+
+/* ™ mark next to the logo (as on the registered logo) */
+header .slot.logo-slot,footer .slot.logo-slot{position:relative}
+header .slot.logo-slot::after,footer .slot.logo-slot::after{display:block!important;content:"TM";position:absolute;top:-3px;right:-15px;font:700 10px/1 var(--sans);letter-spacing:.02em;color:#fff;opacity:.9;pointer-events:none}
+@media (max-width:820px){header .slot.logo-slot::after{font-size:9px;right:-13px}}
